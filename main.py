@@ -334,16 +334,10 @@ def make_wav(samples, sample_rate):
 def make_ambient_audio():
     sample_rate = 16000
     random_source = random.Random(2026)
-    filtered_noise = 0.0
     samples = array("h")
     for index in range(sample_rate * 6):
-        filtered_noise = filtered_noise * 0.96 + random_source.uniform(-1, 1) * 0.04
-        time_seconds = index / sample_rate
-        tone = (
-            0.08 * math.sin(2 * math.pi * 110 * time_seconds)
-            + 0.035 * math.sin(2 * math.pi * 165 * time_seconds)
-        )
-        samples.append(round((tone + filtered_noise * 0.12) * 32767))
+        white_noise = random_source.uniform(-1, 1)
+        samples.append(round(white_noise * 32767))
     return make_wav(samples, sample_rate)
 
 
